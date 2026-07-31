@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teachers</title>
+  <meta name="description" content="Meet the teachers and IT professionals who lead courses and practical projects at RedRover School.">
+  <link rel="icon" href="../assets/logo-redrover.svg" type="image/svg+xml">
+  <title>Teachers | RedRover School</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -78,14 +80,14 @@
                 <a href="../index.html#teachers" onclick="scrollToSection('#teachers')" data-i18="link-teachers"></a>
               </li>
             </ul>
-            <button type="button" class="hamburger">
+            <button type="button" class="hamburger" aria-label="Navigation menu">
               <i class="menu-icon material-icons md-light">menu</i>
               <i class="close-icon material-icons md-light">close</i>
             </button>
           </div>
 
           <div class="select">
-            <select name="language" id="language" onchange="changeLanguage()">
+            <select name="language" id="language" onchange="changeLanguage()" aria-label="Language">
               <option value="en">EN</option>
               <option value="ru">RU</option>
             </select>
@@ -396,34 +398,34 @@
             </h3>
             <ul class="footer-media-list">
               <li>
-                <a target="_blank" href="https://www.facebook.com/groups/redrovercommunity/?ref=share&mibextid=NSMWBT">
+                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/redrovercommunity/?ref=share&mibextid=NSMWBT">
                   <img src="../assets/facebook.svg" alt="facebook">
                 </a>
               </li>
               <li>
-                <a target="_blank" href="https://t.me/redroverschool">
-                  <img src="../assets/telegramm.svg" alt="telegramm">
+                <a target="_blank" rel="noopener noreferrer" href="https://t.me/redroverschool">
+                  <img src="../assets/telegramm.svg" alt="Telegram">
                 </a>
               </li>
               <li>
-                <a target="_blank" href="https://instagram.com/redrover.school?igshid=YmMyMTA2M2Y=">
+                <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/redrover.school?igshid=YmMyMTA2M2Y=">
                   <img src="../assets/fa-brands_instagram.svg" alt="instagram">
                 </a>
               </li>
               <li>
-                <a target="_blank" href="https://www.linkedin.com/company/redrover-school">
+                <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/redrover-school">
                   <img src="../assets/linkedin_logo_icon_1.svg" alt="linkedin">
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <p class="footer-email">Sergey.D@redrover.school</p>
+            <p><a class="footer-email" href="mailto:Sergey.D@redrover.school">Sergey.D@redrover.school</a></p>
           </div>
         </div>
         <div>
           <p class="footer-copyright" data-i18="footer-copyright"></p>
-          <p class="footer-creator"><a href="https://www.linkedin.com/in/iryna-kolhanova/" target="_blank"
+          <p class="footer-creator"><a href="https://www.linkedin.com/in/iryna-kolhanova/" target="_blank" rel="noopener noreferrer"
             data-i18="footer-creator"></a></p>
         </div>
       </div>

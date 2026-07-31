@@ -283,3 +283,11 @@ h3 img {
   color: #fef4f9;
   text-decoration: none;
 }
+.footer-email {
+  color: #fef4f9;
+  text-decoration: none;
+}
+
+.footer-email:hover {
+  text-decoration: underline;
+}
