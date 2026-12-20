@@ -4,6 +4,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 120px;
 }
 
 .body-container {
@@ -15,7 +16,6 @@ html {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  display: none;  
 }
 
 #main {
@@ -829,15 +829,10 @@ html {
   width: 100%;
   border: none;
   text-align: left;
-  outline: none;
+  list-style: none;
   transition: 0.4s; 
   font-size: 18px;
   font-weight: 600;
-}
-
-.active,
-.accordion:hover {
-  background-color: #230040;
 }
 
 .accordion:after {
@@ -848,16 +843,14 @@ html {
   margin-left: 5px;
 }
 
-.active:after {
+.questions-item[open] > .accordion:after {
   content: "\1F5D9";
 }
 
 .panel {
   padding: 0 18px;
   background-color: #230040;
-  max-height: 0;
   overflow: hidden;
-  transition: max-height 0.2s ease-out;
 }
 
 .panel p {

@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://redrover.school/</loc>
+    <loc>https://redrover.school/en/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://redrover.school/teachers/teachers.html</loc>
+    <loc>https://redrover.school/ru/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://redrover.school/en/teachers/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://redrover.school/ru/teachers/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

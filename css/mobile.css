@@ -113,6 +113,7 @@
   }
   /* burger menu */
   .hamburger {
+    list-style: none;
     position: fixed;
     z-index: 100;
     top: 2.7rem;
@@ -132,13 +133,14 @@
     background-color: #b396bc;
     font-size: 36px;
   }
-  .close-icon {
+  .menu-mobile[open] .menu-icon {
     display: none;
+  }
+  .menu-mobile[open] .close-icon {
+    display: block;
   }
   .menu {
     position: fixed;
-    transform: translateY(-100%);
-    transition: transform 0.3s;
     top: -16px;
     left: 0;
     right: 0;
@@ -147,14 +149,7 @@
     list-style: none;
     background-color: #b396bc;
     height: 300px;
-  }
-  .show-menu {
-    transform: translateY(0);
     padding-top: 3rem;
-  }
-  .hamburger .show-menu {
-    color: #230040;
-    background-color: #fef4f9;
   }
   .menu-item {
     font-size: 1.5rem;

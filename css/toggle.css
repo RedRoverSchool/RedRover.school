@@ -1,50 +1,38 @@
-select {
-  -webkit-appearance:none;
-  -moz-appearance:none;
-  -ms-appearance:none;
-  appearance:none;
-  outline:0;
-  box-shadow:none;
-  border: none;  
-  background-color: #230040;
-  background-image: none;
-  flex: 1;
-  padding-left: 5px;
-  color:#fef4f9;
-  cursor:pointer;
-  font-size: 20px;   
-  /* font-weight: 600; */
-}
-select::-ms-expand {
+summary::-webkit-details-marker {
   display: none;
 }
-.select {
+
+.language {
   position: relative;
-  display: flex;
-  width: 4em;
-  height: 2em;
-  line-height: 3;  
-  overflow: hidden;
-  border: none;
+  width: 64px;
+  font-size: 20px;
+  line-height: 32px;
 }
-.select::after {
-  content: '\25BC';
+
+.language summary {
+  cursor: pointer;
+  list-style: none;
+  padding-left: 5px;
+}
+
+.language summary::after {
+  content: "▼";
+  margin-left: 6px;
+  font-size: 16px;
+}
+
+.language a {
   position: absolute;
-  top: -7px;
   right: 0;
-  padding: 0 0.5em; 
-  cursor:pointer;
-  pointer-events:none;
-  transition:.25s all ease;
+  width: 100%;
+  padding: 4px 5px;
+  background: #230040;
+  color: #fef4f9;
+  text-decoration: none;
 }
-.select:hover::after {
-  color: #b396bc; 
-}
-select option:not(:checked),
-select option:hover {
-  background-color: #fef4f9;
+
+.language a:hover,
+.language a:focus-visible {
+  background: #b396bc;
   color: #230040;
-}
-select option {
-  background-color: #b396bc;  
 }
