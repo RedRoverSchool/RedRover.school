@@ -4,7 +4,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 120px;
 }
 
 .body-container {
@@ -37,11 +36,11 @@ html {
   position: fixed;
   top: 0;  
   z-index: 5;
-  height: 120px;
+  height: var(--header-height);
 }
 
 .content-box {
-  width: 1200px;
+  width: min(100%, 1200px);
   margin: 0 auto;
   padding: 20px;
 }
@@ -86,14 +85,11 @@ html {
 .menu-mobile {
   display: none;
 }
-.close-icon {
-  display: none;
-}
 
 
 /* Hero */
 .hero {
-  margin-top: 100px;
+  margin-top: var(--header-height);
   position: relative;
   z-index: 4;
   padding-bottom: 50px;
@@ -102,7 +98,7 @@ html {
 .hero-container {
   display: flex;
   flex-direction: row;  
-  padding-top: 50px;
+  padding-top: 30px;
 }
 
 .hero-content {
@@ -110,11 +106,11 @@ html {
 }
 
 .hero-title {
-  font-size: 60px;
+  font-size: 58px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  line-height: 87px;
+  line-height: 1.35;
 }
 
 .hero-description {
@@ -145,26 +141,20 @@ html {
   border-color: transparent;
   border-style: solid;
   width: 336px;
-  height: 72px;
+  min-height: 72px;
+  max-width: 100%;
+  padding: 8px 12px;
+  text-align: center;
+  text-decoration: none;
   border: #e20026 3px solid;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.hero-btn-join a,
-.join-us-form-btn  a {
-  color: #fef4f9;
-  text-decoration: none;
-}
-
 .hero-btn-join:hover,
-.join-us-form-btn:hover  {
-  background-color: #fef4f9; 
-}
-
-.hero-btn-join:hover a,
-.join-us-form-btn:hover a {
+.join-us-form-btn:hover {
+  background-color: #fef4f9;
   color: #0c0016;
 }
 
@@ -186,6 +176,7 @@ html {
 
 .hero-image img {
   width: 100%;
+  height: auto;
 }
 
 .hero::after,
@@ -345,26 +336,27 @@ html {
   background-color: #230040;
   position: relative;
   z-index: 3;
-  height: 790px;
+  padding: max(7vw, 4rem) 0 4rem;
 }
 
 .join-us-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image: url(../assets/bg_redrover_caption.svg);  
   background-size: cover;
   width: 100%;
-  height: 110%;
+  height: 100%;
   opacity: 0.15;
 }
 
 .join-us-container {
-  position: absolute;
+  position: relative;
   display: flex;
   flex-direction: row;
   justify-content: space-around;
   align-items: center;
-  top: 30%; 
   color: #fef4f9;
-  width: 1200px;
 }
 
 .join-us-content {
@@ -486,10 +478,7 @@ html {
 }
 
 .join-us-form-btn {
-  padding: 0px 15px;
   width: 360px;
-  font-weight: 700;
-  height: 72px;
   margin: 0 auto;
 }
 
@@ -520,7 +509,8 @@ html {
 }
 
 .about-us-image img {
-  width: 100%;  
+  width: 100%;
+  height: auto;
 }
 
 /* REVIEWS */
@@ -760,14 +750,16 @@ html {
 .teachers-btn-see-all,
 .slider-btn {
   width: 360px;
-  height: 72px;
+  max-width: 100%;
+  min-height: 72px;
+  padding: 8px 12px;
+  text-align: center;
   font-size: 22px;
   line-height: 1.55;
   font-weight: 700;
   border-width: 3px;
   border-radius: 5px;
   background-color: #230040;
-  outline: none;
   cursor: pointer;
   border: #230040 3px solid;
   margin: 0 auto;
@@ -781,12 +773,12 @@ html {
   background-color: #ffffff;
 }
 
-.teachers-btn-see-all:hover a,
+.teachers-btn-see-all:hover,
 .slider-btn:hover a {
   color: #230040;
 }
 
-.teachers-btn-see-all a,
+.teachers-btn-see-all,
 .slider-btn a {
   text-decoration: none;
   color: #ffffff;

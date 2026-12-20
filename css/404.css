@@ -22,7 +22,7 @@ html {
 }
 
 .content-box {
-  width: 1200px;
+  width: min(100%, 1200px);
   margin: 0 auto;
   padding: 20px;
 }
@@ -36,7 +36,7 @@ html {
   color: #fef4f9;
   position: fixed;
   z-index: 3;
-  height: 120px;
+  height: var(--header-height);
   width: 100%;
 }
 
@@ -80,9 +80,6 @@ html {
 .menu-mobile {
   display: none;
 }
-.close-icon {
-  display: none;
-}
 
 .space2 {
   height: 150px;
@@ -93,7 +90,7 @@ html {
   position: relative;
   z-index: 2;
   background-color: #fef4f9;
-  margin-top: 100px;
+  margin-top: var(--header-height);
 }
 
 .not-found::after {
@@ -115,7 +112,7 @@ html {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  height: 60vh;
+  min-height: 60vh;
   color: #0c0016; 
   gap: 2rem; 
 }
@@ -145,27 +142,26 @@ html {
   background-color: #e20026;
   border-color: transparent;
   border-style: solid;
-  min-width: 336px;
-  height: 72px;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 12px;
+  text-align: center;
+  text-decoration: none;
   border: #e20026 3px solid;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.redirect-button a {
-  color: #fef4f9;
-  text-decoration: none;
-}
-
-.redirect-button:hover  {
-  background-color: #fef4f9; 
-}
-
-.redirect-button:hover a {
+.redirect-button:hover {
+  background-color: #fef4f9;
   color: #0c0016;
 }
 
+.not-found-image img {
+  max-width: 100%;
+  height: auto;
+}
 
 /* footer */
 .footer {

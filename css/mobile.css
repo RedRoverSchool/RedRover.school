@@ -1,367 +1,436 @@
-@media only screen and (max-width: 1200px) {
-  .content-box {
-    width: 100vw;
-    margin: 0 1rem;
-  }
-  .hero-title {
-    font-size: 50px;
-    line-height: 72px;
-  }
-  .hero-description {
-    font-size: 20px;
-    line-height: 34px;
-  }
-  .join-us-container {
-    width: calc(100vw - 60px);
-    left: 1.5rem;
+:root {
+  --header-height: 120px;
+  scroll-padding-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
   }
 }
 
-@media only screen and (max-width: 1080px) {
+.header {
+  top: 0;
+}
+
+.header .content-box {
+  padding-block: 0;
+}
+
+.header-content,
+.nav-menu-list {
+  margin: 0;
+}
+
+.nav-menu-list,
+.footer-media-list {
+  padding: 0;
+}
+
+.nav-menu-list a,
+.footer-media-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.footer-media-list a {
+  min-width: 44px;
+}
+
+.menu-mobile:not([open]) .menu,
+.language:not([open]) a {
+  display: none;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.teachers-btn-see-all:focus-visible,
+.redirect-button:focus-visible {
+  outline-color: #230040;
+}
+
+h1, h2, h3, p, summary, .teachers-description {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
   .nav-menu-list {
     gap: 1rem;
-    padding: 5px;
-  }
-}
-
-@media only screen and (max-width: 1024px) {
-  .content-box {
-    width: 100vw;
-    margin: 0 1rem;
+    font-size: 18px;
   }
 
   .hero-title {
-    font-size: 42px;
-    line-height: 60px;
+    font-size: clamp(36px, 4.4vw, 50px);
   }
+
   .hero-description {
-    font-size: 16px;
-    line-height: 28px;
+    font-size: 20px;
+    line-height: 1.6;
   }
-  .learning-process {
-    margin-top: 100px;
+
+  .join-us-title {
+    font-size: min(3.9vw, 45px);
+    line-height: 1.3;
   }
-  .join-us-container {
-    width: calc(100vw - 60px);
-  }
-  /* .join-us-form-btn {
-    width: 100%;
-  } */
+
   .footer-media-box {
     gap: 1rem;
   }
-  .footer-email {
-    padding-right: 1.5rem;
+
+  .footer-media-list {
+    gap: 1.25rem;
   }
+
   .not-found-title {
-    font-size: 60px;
-    line-height: 1.25;
-    font-weight: 600;
+    font-size: 6vw;
   }
-  .not-found-image img {
-    width: 400px;
-  }
-}
-@media only screen and (max-width: 950px) {
-  .card {
-    flex-direction: column;
-    gap: 0;
-    height: fit-content;
-  }
-  .card-content {
-    justify-content: start;
-  }
-  .nav-menu-list{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, auto);
-    gap: 1rem;
-  }
-  .slider-txt{
-    height: 100px;
+
+  .not-found-image {
+    width: 42%;
+    flex-shrink: 0;
   }
 }
 
-@media only screen and (max-width: 820px) {
-  h3 img {
-    height: 30px;
+@media (max-width: 950px) {
+  :root {
+    --header-height: 76px;
   }
-  .nav-menu-item {
-    font-size: 18px;
-  }
-  .not-found-image img {
-    width: 300px;
-  }
-  .not-found-description {
-    font-size: 20px;
-    line-height: 1.25;
-    font-weight: 500;
-  }
-  .redirect-button {
-    font-size: 20px;
-    font-weight: 600;
-    min-width: 300px;
-  }
-}
 
-@media only screen and (max-width: 768px) {
+  .header-content {
+    gap: 8px;
+  }
+
+  .header .brand-logo {
+    min-width: 0;
+    margin-right: auto;
+  }
+
+  .header .brand-logo img {
+    width: min(100%, 254px);
+    height: auto;
+  }
+
   .navigation {
     display: none;
   }
+
   .menu-mobile {
     display: block;
-  }
-  /* burger menu */
-  .hamburger {
-    list-style: none;
-    position: fixed;
-    z-index: 100;
-    top: 2.7rem;
-    right: 7rem;
-    padding: 0;
-    border: none;
-    cursor: pointer;
-    background-color: transparent;
-  }
-  .menu-icon.material-icons.md-light {
-    color: #fef4f9;
-    background-color: #230040;
-    font-size: 36px;
-  }
-  .close-icon.material-icons.md-light {
-    color: #230040;
-    background-color: #b396bc;
-    font-size: 36px;
-  }
-  .menu-mobile[open] .menu-icon {
-    display: none;
-  }
-  .menu-mobile[open] .close-icon {
-    display: block;
-  }
-  .menu {
-    position: fixed;
-    top: -16px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 99;
-    list-style: none;
-    background-color: #b396bc;
-    height: 300px;
-    padding-top: 3rem;
-  }
-  .menu-item {
-    font-size: 1.5rem;
-    line-height: 3rem;
-  }
-  .menu-item a {
-    color: #230040;
-    text-decoration: none;
-  }
-  .menu-item a:hover {
-    text-decoration: underline;
-    color: #fef4f9;
+    flex: none;
   }
 
-  .hero-container {
-    flex-direction: column-reverse;
-    margin: 0 1rem;
+  .hamburger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    list-style: none;
   }
-  .hero-description {
-    font-size: 16px;
-    line-height: 28px;
+
+  .hamburger::before,
+  .menu-mobile[open] .hamburger::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 26px;
+    height: 3px;
+    background: currentColor;
   }
-  .hero-image {
-    width: auto;
-    height: 200px;
-    margin: 0 auto;
+
+  .hamburger::before {
+    box-shadow: 0 -8px, 0 8px;
   }
-  .btn-group {
-    margin: 0 1rem;
+
+  .menu-mobile[open] .hamburger::before {
+    box-shadow: none;
+    transform: rotate(45deg);
   }
-  .hero-btn-join {
-    width: 250px;
+
+  .menu-mobile[open] .hamburger::after {
+    transform: rotate(-45deg);
   }
+
+  .menu {
+    position: fixed;
+    inset: var(--header-height) 0 auto;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    margin: 0;
+    padding: 12px 0;
+    list-style: none;
+    background-color: #b396bc;
+  }
+
+  .menu-item a {
+    display: block;
+    padding-inline: 20px;
+    color: #230040;
+    font-size: 1.25rem;
+    line-height: 3rem;
+    text-decoration: none;
+  }
+
+  .menu-item a:hover,
+  .menu-item a:focus-visible {
+    text-decoration: underline;
+    outline-offset: -3px;
+  }
+
+  .hero-description,
+  .join-us-description {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .join-us-form-btn {
+    font-size: 18px;
+  }
+
   .learning-process,
   .about-us {
     margin-top: 100px;
   }
+
+  .footer-media-box {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .not-found-description,
+  .redirect-button {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column-reverse;
+    padding-top: 1rem;
+  }
+
+  .hero-content,
+  .about-us-content,
+  .our-courses-item,
+  .join-us-content,
+  .join-us-form-box {
+    width: 100%;
+  }
+
+  .hero-title {
+    margin: 1.25rem 0 0;
+    font-size: clamp(26px, 7vw, 40px);
+    line-height: 1.25;
+    letter-spacing: 1px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .hero-image {
+    width: min(80%, 320px);
+    margin: 0 auto;
+  }
+
+  .btn-group {
+    justify-content: center;
+  }
+
+  .hero-btn-join,
+  .join-us-form-btn,
+  .teachers-btn-see-all,
+  .redirect-button {
+    min-height: 56px;
+    font-size: 18px;
+  }
+
+  .learning-process-container {
+    gap: 2rem;
+  }
+
   .our-courses,
   .teachers {
     margin-top: 30px;
     padding-bottom: 0;
   }
+
   .questions {
     padding-top: 50px;
   }
-  .our-courses-container {
+
+  .questions-items-box {
+    padding-right: 0;
+  }
+
+  .accordion {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+  }
+
+  .our-courses-container,
+  .join-us-container,
+  .about-us-container,
+  .not-found-container {
     flex-direction: column;
   }
+
   .our-courses-item {
-    width: 95%;
     margin: 0;
   }
-  .join-us-container {
-    flex-direction: column;
-    top: 20%;  
-    left: 0;
-    width: 100%
+
+  .our-courses-tags-box {
+    gap: 0 1rem;
+    flex-wrap: wrap;
   }
-  .join-us-content,
-  .join-us-form-box {
-    width: 90%;
+
+  .join-us {
+    padding: 3rem 0;
   }
+
   .join-us-form-box {
     padding-top: 0;
   }
-  .join-us-text {
-    margin: 0;
+
+  .join-us-form-box .center {
+    padding-bottom: 1rem;
   }
+
   .about-us-container {
-    flex-direction: column;
-    justify-content: center;
+    padding-right: 0;
+    gap: 1rem;
   }
-  .about-us-content,
-  .hero-content {
-    width: 100%;
-  }
-  .about-us-image {
-    width: 100%;
+
+  .about-us-image,
+  .not-found-image {
+    width: min(100%, 320px);
     margin-top: 0;
-    display: flex;
   }
-  .about-us-image img {
-    width: 320px;
-    margin: 0 auto;
-  }
+
   .learning-process-title,
   .our-courses-title,
   .join-us-title,
   .about-us-title,
   .teachers-title,
-  .questions-title {
-    font-size: 30px;
-    line-height: 1.55;
-    font-weight: 900;
-    line-height: 50px;
-    margin-bottom: 0;
+  .questions-title,
+  .reviews-title {
+    font-size: clamp(25px, 7.6vw, 30px);
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
   }
+
   .learning-process-description,
-  .our-courses-description,
-  .join-us-description {
-    margin-top: 0;
+  .our-courses-description {
     font-size: 18px;
-    line-height: 28px;
     line-height: 1.55;
-    font-weight: 600;
   }
+
   .learning-process-item-description,
   .our-courses-item-description,
   .our-courses-tag,
-  .about-us-description,
-  .join-us-text,
-  .checkbox-label span {
+  .about-us-description {
     font-size: 16px;
-    line-height: 20px;
-    line-height: 1.7;
-    font-weight: 500;
   }
-  .footer-container {
-    padding: 0;
-  }
-  .footer-media-box {
-    flex-direction: column;
-    gap: 0;
-  }
-  .not-found-container {
-    flex-direction: column;
-  }
+
   .not-found-content {
     text-align: center;
   }
+
+  .not-found-title {
+    font-size: clamp(32px, 8vw, 50px);
+  }
+
+  .footer-container {
+    padding: 0;
+  }
 }
-@media screen and (max-width: 620px) {
-  .teachers-item {
+
+@media (max-width: 640px) {
+  .teachers-item,
+  .footer-container {
     flex-direction: column;
   }
+
+  .teachers-item {
+    width: min(100%, 300px);
+  }
+
+  .teachers-image,
+  .temp-image,
+  .teachers-description {
+    width: 100%;
+  }
+
   .teachers-description-box {
     gap: 0;
     margin-left: 0;
   }
+
   .teachers-hr {
-    height: 0;
-    border: none;
+    display: none;
+  }
+
+  .left-img,
+  .right-img {
+    float: none;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 1rem;
   }
 }
 
-@media only screen and (max-width: 575px) {
-  .join-us-form-btn {
-    width: 320px;
-  }
-  .hero-title {
-    font-size: 36px;
-    line-height: 50px;
-  }
-  .btn-group {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .join-us-container {
-    top: 10%;
-  }
-  .footer-container {
-    flex-direction: column;
-  }
-  .footer-media-list {
-    padding: 0;
-  }
-}
-
-@media screen and (max-width: 460px) {
-  h3 img {
-    height: 24px;
-  }
-  .slider-btn, .teachers-btn-see-all {
-    width: auto;
-  }
-}
-
-@media only screen and (max-width: 432px) {
+@media (max-width: 432px) {
   .content-box {
-    padding: 10px;
-    margin: 0 10px;
+    padding: 16px;
   }
-  .hamburger {
-    right: 5.5rem;
+
+  .language {
+    font-size: 17px;
+    width: 56px;
   }
+
+  .hero-container {
+    padding-top: 0;
+  }
+
+  .join-us-description {
+    font-size: 16px;
+  }
+
+  .breadcrumbs span {
+    padding: 0 2px;
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 769px) {
+  .hero-container {
+    padding-top: 0;
+  }
+
   .hero-title {
-    font-size: 30px;
-    line-height: 42px;
+    margin-block: 1rem;
+    font-size: clamp(34px, 4vw, 50px);
   }
-  .our-courses-tags-box {
-    flex-direction: column;
-    gap: 0;
+}
+
+@media (max-height: 600px) and (max-width: 950px) {
+  :root {
+    --header-height: 64px;
   }
-  .join-us-form-btn {
-    width: 280px;
-    margin-top: -30px;
-  }
-  .teachers-btn-see-all {
-    width: 300px;
-  }
-  .not-found-title {
-    font-size: 36px;
-    line-height: 1.25;
-    font-weight: 600;
-  }
-  .not-found-image img {
-    width: 280px;
-  }
-  .redirect-button {
-    min-width: 260px;
-  }
-  .join-us-form input {
-    height: 45px;
+
+  .hero-image img {
+    max-height: 19vh;
+    object-fit: contain;
   }
 }

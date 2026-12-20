@@ -18,7 +18,7 @@ html {
 }
 
 .content-box {
-  width: 1200px;
+  width: min(100%, 1200px);
   margin: 0 auto;
   padding: 20px;
 }
@@ -31,9 +31,9 @@ html {
   align-items: center;
   color: #fef4f9; 
   position: fixed;
-  width: 100vw;
+  width: 100%;
   z-index: 3;
-  height: 120px;  
+  height: var(--header-height);
 }
 
 .header-content {
@@ -72,9 +72,6 @@ html {
 .menu-mobile {
   display: none;
 }
-.close-icon {
-  display: none;
-}
 
 .space2 {
   height: 150px;
@@ -82,7 +79,7 @@ html {
 }
 
 .breadcrumbs-wrapper {
- margin-top: 140px;
+ margin-top: calc(var(--header-height) + 20px);
 }
 
 .breadcrumbs span {
