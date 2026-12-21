@@ -1,0 +1,32 @@
+name: Site checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check source files
+        run: node --test .github/tests/site.test.mjs
+      - name: Prepare the Pages site
+        run: node scripts/build.mjs
+      - name: Check the publication directory
+        run: node .github/tests/site.test.mjs --dist
+      - name: Upload the checked directory for deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist

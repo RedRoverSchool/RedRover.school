@@ -25,13 +25,11 @@
   justify-content: space-around;
   gap: 3rem;
   position: relative;
-  z-index: 2; 
-  /* margin-top: 80px; */
+  z-index: 2;
 }
 
 .reviews-title {
   font-size: 45px;
-  line-height: 1.55;
   font-weight: 900;
   line-height: 70px;
   margin-bottom: 0;

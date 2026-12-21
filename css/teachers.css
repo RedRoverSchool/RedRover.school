@@ -1,296 +1,109 @@
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-.body-container {
-  width: 100%;
-  font-family: "Montserrat", sans-serif;
-  background-color: #fef4f9;
-  color: #0c0016;
-  overflow: hidden;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
-.content-box {
-  width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.header {
-  background-color: #230040;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  color: #fef4f9; 
-  position: fixed;
-  width: 100vw;
-  z-index: 3;
-  height: 120px;  
-}
-
-.header-content {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  margin: 15px 0;
-}
-
-.brand-logo img {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-
-.nav-menu-list {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 3rem;
-  font-size: 20px;
-  list-style: none;
-  font-weight: 600;
-}
-
-.nav-menu-list a {
-  text-decoration: none;
-  color: #fef4f9;
-}
-
-.burger-menu {
-  display: none;
-}
-.menu-mobile {
-  display: none;
-}
-.close-icon {
-  display: none;
-}
-
-.space2 {
-  height: 150px;
-  background-color: #230040;
-}
-
-.breadcrumbs-wrapper {
- margin-top: 140px;
-}
-
-.breadcrumbs span {
-  color: #0c0016;
-  font-size: 20px;
-  line-height: 1.55;
-  font-weight: 500;
-  line-height: 31px;
-  padding: 0 10px;
-}
-
-.breadcrumbs a {
-  text-decoration: none;
-  color: #0c0016;
-  border-bottom: #0c0016 2px solid;
-}
-
-/* TEACHERS */
 .teachers {
-  position: relative;
-  z-index: 2;
-  background-color: #fef4f9;
-  padding-bottom: 100px;
-}
-
-.teachers::after {
-  content: "";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  background: inherit;
-  bottom: 1px;
-  left: 0;
-  right: 0;
-  z-index: -2;
-  transform-origin: right bottom;
-  transform: skewY(-3.6deg);
+  padding-bottom: var(--section-gap);
 }
 
 .teachers-title {
-  font-size: 45px;
-  line-height: 1.55;
+  margin: 0;
+  font-size: clamp(26px, 5vw, 44px);
   font-weight: 900;
-  line-height: 70px;
-  margin-bottom: 0;
-  margin-top: 0;
-}
-
-.teachers-wrapper {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: 3rem;
-  position: relative;
-  z-index: 2;  
+  color: var(--purple);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .teachers-container {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
 .teachers-item {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  text-align: center;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 24px #3108390a;
 }
 
-.teachers-image-box {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-
-.teachers-image-footer {
-  position: absolute;
-  bottom: 0;
-  height: 25px;
+.teachers-image,
+.teacher-initials {
+  display: block;
   width: 100%;
-  background-color: #b396bc;
-  z-index: 2;
-}
-
-.temp-image {
-  height: 440px;
-  width: 300px;
-  background-color: #b396bc;
-}
-
-.teachers-image {
-  width: 300px;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 38%;
+  background: #e8d9ee;
 }
 
-.teachers-description-box {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  justify-content: space-between;
-  z-index: 2;
-  margin-left: -2rem;
-}
-
-.teachers-hr {
-  height: 3rem;
-  border-bottom: #230040 solid 2px;
+.teacher-initials {
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  font-weight: 900;
+  color: #69457d;
 }
 
 .teachers-description {
-  width: 300px;
-  background-color: #230040;
-  color: #fef4f9;
-  height: 90%;
-  display: flex;
-  flex-direction: column;
-  text-align: start;
-  padding: 2rem;
+  padding: clamp(20px, 2vw, 28px);
 }
 
 .teachers-name {
-  color: #fef4f9;
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: clamp(20px, 1.85vw, 24px);
   font-weight: 600;
-  line-height: 26px;
+  line-height: 1.25;
+  color: var(--purple);
   margin: 0;
 }
 
 .teachers-position {
-  font-size: 16px;
+  color: #6a447c;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.5;
-  font-weight: 300;
-  line-height: 24px;
-  font-style: italic;
+  margin: 8px 0 16px;
 }
 
 .teachers-description-text {
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 500;
-  line-height: 24px;
   margin: 0;
+  line-height: 1.6;
+  color: #43364b;
 }
 
-/* footer */
-.footer {
-  background-color: #0c0016;
-  margin-top: 0;
-  color: #fef4f9;
-}
-
-.footer-container {
+.teachers-btn-see-all {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 54px;
+  margin: 36px auto 0;
   align-items: center;
-  padding: 2rem 0;
-}
-
-.footer-media-box {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 3rem;
-}
-
-.footer-media-list {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  list-style: none;
-}
-
-.footer-copyright {
-  font-size: 14px;
-  line-height: 1.55;
-  font-weight: 500;
-  letter-spacing: 1.4px;
-  line-height: 22px;
+  justify-content: center;
+  padding: 12px 24px;
+  color: var(--purple);
+  border: 2px solid;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
   text-align: center;
 }
-.footer-creator {
-  font-size: 14px;
-  line-height: 1.55;
-  font-weight: 500;
-  letter-spacing: 1.4px;
-  line-height: 22px;
-  text-align: right;
+
+.teachers-btn-see-all:hover {
+  color: white;
+  background: var(--purple);
+  border-color: var(--purple);
 }
 
-.footer-creator a {
-  color: #fef4f9;
-  text-decoration: none;
-}
-.footer-email {
-  color: #fef4f9;
-  text-decoration: none;
+@media (max-width: 950px) {
+  .teachers-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
 }
 
-.footer-email:hover {
-  text-decoration: underline;
+@media (max-width: 640px) {
+  .teachers-container {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+  }
 }
