@@ -101,6 +101,42 @@
     outline-offset: -3px;
   }
 
+  /* Same-page links must leave the destination visible even without scripts. */
+  html:not(.nav-ready) .home-header {
+    position: static;
+    height: auto;
+  }
+
+  html:not(.nav-ready) .home-header .header-content {
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+
+  html:not(.nav-ready) .home-header .brand-logo {
+    flex: 1 1 0;
+  }
+
+  html:not(.nav-ready) .home-header .navigation {
+    display: block;
+    order: 1;
+    width: 100%;
+  }
+
+  html:not(.nav-ready) .home-header .nav-menu-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    font-size: 14px;
+  }
+
+  html:not(.nav-ready) .home-header .menu-mobile {
+    display: none;
+  }
+
+  html:not(.nav-ready) .hero {
+    margin-top: 0;
+  }
+
   .join-us-description {
     font-size: 18px;
     line-height: 1.55;
