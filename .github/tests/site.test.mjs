@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Script } from 'node:vm';
-import { files, origin, parsePage, read, urlOf } from './site.mjs';
+import { cssReferences, dist, htmlResources, localFile, openSite, origin, root, urlOf } from '../../scripts/site.mjs';
 
+const built = process.argv.includes('--dist');
+const { files, parsePage, read } = openSite(built ? dist : root);
 const pages = new Map();
 for (const file of files) {
   if (file.endsWith('.html')) pages.set(file, parsePage(file));
@@ -11,9 +13,10 @@ for (const file of files) {
 const redirects = new Map([
   ['index.html', ''],
   ['teachers/teachers.html', 'teachers/'],
-  ['reviews/reviews.html', 'reviews/'],
+  ['reviews/reviews.html', built ? '' : 'reviews/'],
 ]);
 const languages = ['en', 'ru'];
+const reviewRedirects = built ? languages.map(lang => lang + '/reviews/index.html') : [];
 const locales = { en: 'en_US', ru: 'ru_RU' };
 const home = lang => lang + '/index.html';
 const teachers = lang => lang + '/teachers/index.html';
@@ -21,10 +24,9 @@ const indexed = languages.flatMap(lang => [home(lang), teachers(lang)]);
 
 function checkLink(file, ref, where) {
   assert.ok(ref?.trim() && ref !== '#', where + ' missing URL');
+  const target = localFile(file, ref);
+  if (target === null) return;
   const url = new URL(ref, urlOf(file));
-  if (url.origin !== origin) return;
-  const path = decodeURIComponent(url.pathname.slice(1));
-  const target = path + (url.pathname.endsWith('/') ? 'index.html' : '');
   assert.ok(files.has(target), where + ' missing file or incorrect case: ' + ref);
   if (url.hash && target.endsWith('.html')) {
     assert.ok(pages.get(target).ids.has(decodeURIComponent(url.hash.slice(1))), where + ' missing anchor: ' + ref);
@@ -42,7 +44,7 @@ for (const [file, page] of pages) {
     one('head');
     one('body');
     assert.ok(one('title').text, 'Empty title');
-    if (!redirects.has(file)) {
+    if (!redirects.has(file) && !reviewRedirects.includes(file)) {
       one('main');
       assert.ok(one('h1').text, 'Empty h1');
     }
@@ -63,6 +65,18 @@ for (const [file, page] of pages) {
   });
 
   if (redirects.has(file)) continue;
+  if (reviewRedirects.includes(file)) {
+    test(file + ' | retired reviews go to the localized homepage', () => {
+      const target = '/' + lang + '/';
+      const refresh = one('meta', 'http-equiv', 'refresh');
+      assert.equal(refresh.parentTag, 'head');
+      assert.equal(refresh.attrs.content, '0; url=' + target);
+      assert.equal(one('link', 'rel', 'canonical').attrs.href, origin + target);
+      assert.equal(one('a').attrs.href, target);
+      assert.equal(one('body').text, 'RedRover School');
+    });
+    continue;
+  }
 
   test(file + ' | language switch and localized text', () => {
     const other = lang === 'ru' ? 'en' : 'ru';
@@ -126,12 +140,36 @@ test('Local stylesheets and scripts', () => {
   for (const file of files) {
     if (file.endsWith('.js')) new Script(read(file), { filename: file });
     if (!file.endsWith('.css')) continue;
-    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const [, ref] of css.matchAll(/url\(\s*['"]?([^'")]+?)['"]?\s*\)/gi)) {
+    for (const ref of cssReferences(read(file))) {
       checkLink(file, ref, file);
     }
   }
 });
+
+if (built) {
+  test('Pages artifact contains only public pages, redirects and referenced resources', () => {
+    const publicPages = [...indexed, '404.html', 'ru/404.html', ...redirects.keys(), ...reviewRedirects];
+    assert.deepEqual([...pages.keys()].sort(), publicPages.sort());
+    const expected = new Set([...publicPages, 'robots.txt', 'sitemap.xml', 'assets/fonts/OFL.txt']);
+    for (const file of expected) {
+      const refs = pages.has(file) ? htmlResources(pages.get(file))
+        : file.endsWith('.css') ? cssReferences(read(file)) : [];
+      for (const ref of refs) {
+        const target = localFile(file, ref);
+        if (!target) continue;
+        assert.match(target, /^(assets|css|js)\//, file + ' references a non-public resource');
+        expected.add(target);
+      }
+    }
+    assert.ok(!files.has('css/reviews.css'), 'Draft review styles must not be published');
+    for (const file of [...reviewRedirects, 'reviews/reviews.html']) {
+      const page = pages.get(file);
+      assert.equal(page.one('meta', 'name', 'robots').attrs.content, 'noindex');
+      assert.equal(page.all('main').length, 0, file + ' still contains draft content');
+    }
+    assert.deepEqual([...files].sort(), [...expected].sort());
+  });
+}
 
 test('Russian and English pages have matching sections, courses, FAQ and teachers', () => {
   const structure = languages.map(lang => {

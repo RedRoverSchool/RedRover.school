@@ -1,31 +1,59 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
-export const read = file => readFileSync(join(root, file), 'utf8');
+export const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
+export const dist = join(root, 'dist');
+export const origin = 'https://' + readFileSync(join(root, 'CNAME'), 'utf8').trim();
+export const urlOf = file => new URL(file.replace(/(^|\/)index\.html$/, '$1'), origin).href;
 
-function* walk(dir = '') {
-  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+function* walk(base, dir = '') {
+  for (const entry of readdirSync(join(base, dir), { withFileTypes: true })) {
+    if (base === root && (entry.name.startsWith('.') || ['dist', 'node_modules', 'scripts'].includes(entry.name))) continue;
     const file = dir + entry.name;
-    if (entry.isDirectory()) yield* walk(file + '/');
+    if (entry.isSymbolicLink()) throw new Error('Unexpected symbolic link: ' + file);
+    if (entry.isDirectory()) yield* walk(base, file + '/');
     if (entry.isFile()) yield file;
   }
 }
 
-// Keep the actual spelling so checks on Windows also catch Linux path errors.
-export const files = new Set(walk());
-export const origin = 'https://' + read('CNAME').trim();
-export const urlOf = file => new URL(file.replace(/(^|\/)index\.html$/, '$1'), origin).href;
+export function openSite(base) {
+  // Use actual spelling so checks on Windows also catch Linux path errors.
+  const files = new Set(walk(base));
+  const read = file => readFileSync(join(base, file), 'utf8');
+  return { files, read, parsePage: file => parsePage(file, read(file)) };
+}
+
+export function localFile(file, ref) {
+  const url = new URL(ref, urlOf(file));
+  if (url.origin !== origin) return null;
+  return decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
+}
+
+export function* htmlResources(page) {
+  for (const { tag, attrs, text } of page.elements) {
+    if (attrs.src) yield attrs.src;
+    if (tag === 'link' && !['canonical', 'alternate'].includes(attrs.rel)) yield attrs.href;
+    if (attrs.property === 'og:image' || attrs.name === 'twitter:image') yield attrs.content;
+    if (tag === 'script' && attrs.type === 'application/ld+json') {
+      const { logo, image } = JSON.parse(text);
+      if (logo) yield logo;
+      if (image) yield image;
+    }
+  }
+}
+
+export function* cssReferences(source) {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, ref] of css.matchAll(/url\(\s*['"]?([^'")]+?)['"]?\s*\)/gi)) yield ref;
+}
 
 const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 
 // Check the site's explicitly closed HTML and inline SVG. Skip comments and
 // treat script/style contents as text, including '<' in inline JavaScript.
-export function parsePage(file) {
-  const html = read(file);
+function parsePage(file, html) {
   const elements = [];
   const stack = [];
   const ids = new Set();
