@@ -33,8 +33,8 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,400;0,500;0,600;0,900;1,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="/css/normalize.css">
+  <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/teachers.css">
-  <link rel="stylesheet" href="/css/toggle.css">
   <link rel="stylesheet" href="/css/mobile.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-36GTNHGHWD"></script>
@@ -73,6 +73,9 @@
               <li class="nav-menu-item">
                 <a href="/ru/#teachers">Преподаватели</a>
               </li>
+              <li class="nav-menu-item">
+                <a href="/ru/#faq">Вопросы</a>
+              </li>
             </ul>
           </nav>
 
@@ -90,6 +93,9 @@
               </li>
               <li class="menu-item">
                 <a href="/ru/#teachers">Преподаватели</a>
+              </li>
+              <li class="menu-item">
+                <a href="/ru/#faq">Вопросы</a>
               </li>
             </ul>
           </details>
@@ -118,312 +124,193 @@
           <div class="teachers-wrapper">
             <h1 class="teachers-title">Преподаватели</h1>
             <div class="teachers-container">
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/Sergey.webp" alt="Сергей Демьяненко" width="900" height="1338" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/Sergey.webp" alt="Сергей Демьяненко" width="900" height="1338" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Сергей Демьяненко</h2>
+                  <p class="teachers-position">Основатель школы RedRover, инженер-программист</p>
+                  <p class="teachers-description-text">Преподаю с 2006 года. На своих уроках я уделяю особое внимание программированию, потому что каждый программист может быть тестировщиком, но не каждый тестировщик — программистом.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Сергей Демьяненко</h3>
-                    <p class="teachers-position">Основатель школы RedRover, инженер-программист</p>
-                    <p class="teachers-description-text">Преподаю с 2006 года. На своих уроках я уделяю особое внимание программированию, потому что каждый программист может быть тестировщиком, но не каждый тестировщик — программистом.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/13_Baha_Mametyarov.webp" alt="Баха Маметьяров" width="1252" height="1854" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Баха Маметьяров</h2>
+                  <p class="teachers-position">Старший консультант в CGI, учитель по QA теории</p>
+                  <p class="teachers-description-text">18 лет в IT. Преподаю в RedRover school с марта 2022.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/13_Baha_Mametyarov.webp" alt="Баха Маметьяров" width="1252" height="1854" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/6_Maria_Moroz.webp" alt="Мария Мороз" width="1651" height="2443" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Мария Мороз</h2>
+                  <p class="teachers-position">QA Automation Engineer, учитель по JavaScript</p>
+                  <p class="teachers-description-text">Помогаю организовать учебный процесс в школе. Веду проекты на практике курса по JS (Cypress).</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Баха Маметьяров</h3>
-                    <p class="teachers-position">Старший консультант в CGI, учитель по QA теории</p>
-                    <p class="teachers-description-text">18 лет в IT. Преподаю в RedRover school с марта 2022.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/19_Dmitry_Ermolaev.webp" alt="Дмитрий Ермолаев" width="1680" height="2486" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Дмитрий Ермолаев</h2>
+                  <p class="teachers-position">Старший консультант, Java</p>
+                  <p class="teachers-description-text">Имею 30-лет опыта в разработке и интеграции программного обеспечения. Преподаю в школе RedRover с сентября 2021 года.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/6_Maria_Moroz.webp" alt="Мария Мороз" width="1651" height="2443" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <div class="teacher-initials" aria-hidden="true">НШ</div>
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Наля Шакирова</h2>
+                  <p class="teachers-position">QA Test Automation Учитель JavaScript и Cypress</p>
+                  <p class="teachers-description-text">Энтузиаст контроля качества и исследователь багов, люблю писать код и обучать других.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Мария Мороз</h3>
-                    <p class="teachers-position">QA Automation Engineer, учитель по JavaScript</p>
-                    <p class="teachers-description-text">Помогаю организовать учебный процесс в школе. Веду проекты на практике курса по JS (Cypress).</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/10_Baur_Urazalinov.webp" alt="Баур Уразалинов" width="576" height="853" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Баур Уразалинов</h2>
+                  <p class="teachers-position">Разработчик программного обеспечения</p>
+                  <p class="teachers-description-text">Знания различных языков программирования, методологий и инструментов. 'Страсть' к разработке программного обеспечения.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/19_Dmitry_Ermolaev.webp" alt="Дмитрий Ермолаев" width="1680" height="2486" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/8_Aigul_Mustafina.webp" alt="Айгуль Мустафина" width="771" height="1141" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Айгуль Мустафина</h2>
+                  <p class="teachers-position">Учитель теории Python</p>
+                  <p class="teachers-description-text">Нет «безнадежных» гуманитариев или технарей. Есть только стремление к новым знаниям и упорство.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Дмитрий Ермолаев</h3>
-                    <p class="teachers-position">Старший консультант, Java</p>
-                    <p class="teachers-description-text">Имею 30-лет опыта в разработке и интеграции программного обеспечения. Преподаю в школе RedRover с сентября 2021 года.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/16_Edward_Isakov.webp" alt="Эдуард Исаков" width="522" height="773" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Эдуард Исаков</h2>
+                  <p class="teachers-position">Старший QA инженер</p>
+                  <p class="teachers-description-text">В QA 6 лет, стараюсь быть на волне технологий и не останавливаться в изучении нового, также делюсь своим опытом с другими чтобы помочь людям быстрее адаптироваться в QA.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <div class="temp-image"></div>
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/2_Mikhail_Mir.webp" alt="Михаил Мир" width="1680" height="2485" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Михаил Мир</h2>
+                  <p class="teachers-position">SDET</p>
+                  <p class="teachers-description-text">Работаю на должности SDET с проектами на Java и Python (UI and API Testing). Люблю путешествовать, ходить в походы, встречи с новыми людьми.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Наля Шакирова</h3>
-                    <p class="teachers-position">QA Test Automation Учитель JavaScript и Cypress</p>
-                    <p class="teachers-description-text">Энтузиаст контроля качества и исследователь багов, люблю писать код и обучать других.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/12_Tatiana_Volk.webp" alt="Татьяна Волк" width="835" height="1237" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Татьяна Волк</h2>
+                  <p class="teachers-position">QA инженер, учитель по Java Script</p>
+                  <p class="teachers-description-text">Школа RedRover помогла мне найти работу. Теперь я рада помочь новым ученикам осуществить свои мечты.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/10_Baur_Urazalinov.webp" alt="Баур Уразалинов" width="576" height="853" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/15_Adelina_Kovina.webp" alt="Аделина Ковина" width="1680" height="2486" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Аделина Ковина</h2>
+                  <p class="teachers-position">Учитель разговорного английского языка, курирование проекта Java</p>
+                  <p class="teachers-description-text">Я обожаю новые технологии, помогающие миру двигаться вперед к прогрессу. Люблю социальные драмы, science fiction и American accent.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Баур Уразалинов</h3>
-                    <p class="teachers-position">Разработчик программного обеспечения</p>
-                    <p class="teachers-description-text">Знания различных языков программирования, методологий и инструментов. 'Страсть' к разработке программного обеспечения.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/7_Marina_Mikhailovsk.webp" alt="Марина Михайловская" width="1680" height="2486" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Марина Михайловская</h2>
+                  <p class="teachers-position">QA инженер, учитель по подготовке к собеседованию для QA</p>
+                  <p class="teachers-description-text">I am a practicing QA Engineer, I love my profession and am happy to share my knowledge with students.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/8_Aigul_Mustafina.webp" alt="Айгуль Мустафина" width="771" height="1141" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/9_Viktoriia_Karpus.webp" alt="Виктория Карпус" width="1624" height="2404" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Виктория Карпус</h2>
+                  <p class="teachers-position">Учитель английского языка</p>
+                  <p class="teachers-description-text">Мне нравится преподавать, потому что и учитель, и ученик учатся друг у друга. Более того, когда мои ученики показывают мне, что они хотят учиться, мне нравится давать им новые методы запоминания.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Айгуль Мустафина</h3>
-                    <p class="teachers-position">Учитель теории Python</p>
-                    <p class="teachers-description-text">Нет «безнадежных» гуманитариев или технарей. Есть только стремление к новым знаниям и упорство.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/11_Artuom_Kudryashov.webp" alt="Артем Кудряшов" width="971" height="1437" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Артем Кудряшов</h2>
+                  <p class="teachers-position">Учитель английского языка</p>
+                  <p class="teachers-description-text">Живу в Бруклине Нью-Йорк. Для меня удовольствие видеть, что сегодня мы становимся лучше, чем мы были вчера.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/16_Edward_Isakov.webp" alt="Эдуард Исаков" width="522" height="773" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/14_Tatyana_Ganeli.webp" alt="Татьяна Ганели" width="316" height="467" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Татьяна Ганели</h2>
+                  <p class="teachers-position">Специалист по коммуникациям и маркетингу</p>
+                  <p class="teachers-description-text">Ничто не продвинет вас дальше в жизни, чем ваша способность общаться с людьми!</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Эдуард Исаков</h3>
-                    <p class="teachers-position">Старший QA инженер</p>
-                    <p class="teachers-description-text">В QA 6 лет, стараюсь быть на волне технологий и не останавливаться в изучении нового, также делюсь своим опытом с другими чтобы помочь людям быстрее адаптироваться в QA.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/3_Tatiana_Kerzhner.webp" alt="Татьяна Кержнер" width="388" height="575" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Татьяна Кержнер</h2>
+                  <p class="teachers-position">Аналитик данных</p>
+                  <p class="teachers-description-text">Закончила Бизнес факультет San Francisco State University и много лет работала Дата Аналитиком в американских финансовых корпорациях. В настоящее время преподаю SQL, Tableau.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/2_Mikhail_Mir.webp" alt="Михаил Мир" width="1680" height="2485" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/17_Tanya_Zaryankina.webp" alt="Таня Зарянкина" width="300" height="444" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Таня Зарянкина</h2>
+                  <p class="teachers-position">Менеджер по маркетингу школы RedRover</p>
+                  <p class="teachers-description-text">Маркетолог в прошлом, QA Automation Engineer в настоящем. Использую свой маркетинговый опыт, для улучшения и продвижения школы в социальных сетях.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Михаил Мир</h3>
-                    <p class="teachers-position">SDET</p>
-                    <p class="teachers-description-text">Работаю на должности SDET с проектами на Java и Python (UI and API Testing). Люблю путешествовать, ходить в походы, встречи с новыми людьми.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/18_Daria_Sandler.webp" alt="Дарья Сандлер" width="1680" height="2486" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Дарья Сандлер</h2>
+                  <p class="teachers-position">QA аналитик в Dotdash-Meredith</p>
+                  <p class="teachers-description-text">Основное направление работы в школе это организация работ малых групп, работа с лидерами групп и ведение практики на реальных проектах по окончании основного курса обучения.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/12_Tatiana_Volk.webp" alt="Татьяна Волк" width="835" height="1237" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/4_Timur_Malik.webp" alt="Тимур Малик" width="1560" height="2310" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h2 class="teachers-name">Тимур Малик</h2>
+                  <p class="teachers-position">Java/Back-end разработчик, преподаватель курса Java</p>
+                  <p class="teachers-description-text">Открытый, всегда готов прийти на помощь, люблю делиться своими знаниями. Моё кредо: «Никогда не сдавайся».</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Татьяна Волк</h3>
-                    <p class="teachers-position">QA инженер, учитель по Java Script</p>
-                    <p class="teachers-description-text">Школа RedRover помогла мне найти работу. Теперь я рада помочь новым ученикам осуществить свои мечты.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/15_Adelina_Kovina.webp" alt="Аделина Ковина" width="1680" height="2486" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Аделина Ковина</h3>
-                    <p class="teachers-position">Учитель разговорного английского языка, курирование проекта Java</p>
-                    <p class="teachers-description-text">Я обожаю новые технологии, помогающие миру двигаться вперед к прогрессу. Люблю социальные драмы, science fiction и American accent.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/7_Marina_Mikhailovsk.webp" alt="Марина Михайловская" width="1680" height="2486" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Марина Михайловская</h3>
-                    <p class="teachers-position">QA инженер, учитель по подготовке к собеседованию для QA</p>
-                    <p class="teachers-description-text">I am a practicing QA Engineer, I love my profession and am happy to share my knowledge with students.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/9_Viktoriia_Karpus.webp" alt="Виктория Карпус" width="1624" height="2404" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Виктория Карпус</h3>
-                    <p class="teachers-position">Учитель английского языка</p>
-                    <p class="teachers-description-text">Мне нравится преподавать, потому что и учитель, и ученик учатся друг у друга. Более того, когда мои ученики показывают мне, что они хотят учиться, мне нравится давать им новые методы запоминания.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/11_Artuom_Kudryashov.webp" alt="Артем Кудряшов" width="971" height="1437" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Артем Кудряшов</h3>
-                    <p class="teachers-position">Учитель английского языка</p>
-                    <p class="teachers-description-text">Живу в Бруклине Нью-Йорк. Для меня удовольствие видеть, что сегодня мы становимся лучше, чем мы были вчера.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/14_Tatyana_Ganeli.webp" alt="Татьяна Ганели" width="316" height="467" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Татьяна Ганели</h3>
-                    <p class="teachers-position">Специалист по коммуникациям и маркетингу</p>
-                    <p class="teachers-description-text">Ничто не продвинет вас дальше в жизни, чем ваша способность общаться с людьми!</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/3_Tatiana_Kerzhner.webp" alt="Татьяна Кержнер" width="388" height="575" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Татьяна Кержнер</h3>
-                    <p class="teachers-position">Аналитик данных</p>
-                    <p class="teachers-description-text">Закончила Бизнес факультет San Francisco State University и много лет работала Дата Аналитиком в американских финансовых корпорациях. В настоящее время преподаю SQL, Tableau.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/17_Tanya_Zaryankina.webp" alt="Таня Зарянкина" width="300" height="444" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Таня Зарянкина</h3>
-                    <p class="teachers-position">Менеджер по маркетингу школы RedRover</p>
-                    <p class="teachers-description-text">Маркетолог в прошлом, QA Automation Engineer в настоящем. Использую свой маркетинговый опыт, для улучшения и продвижения школы в социальных сетях.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/18_Daria_Sandler.webp" alt="Дарья Сандлер" width="1680" height="2486" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Дарья Сандлер</h3>
-                    <p class="teachers-position">QA аналитик в Dotdash-Meredith</p>
-                    <p class="teachers-description-text">Основное направление работы в школе это организация работ малых групп, работа с лидерами групп и ведение практики на реальных проектах по окончании основного курса обучения.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/4_Timur_Malik.webp" alt="Тимур Малик" width="1560" height="2310" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Тимур Малик</h3>
-                    <p class="teachers-position">Java/Back-end разработчик, преподаватель курса Java</p>
-                    <p class="teachers-description-text">Открытый, всегда готов прийти на помощь, люблю делиться своими знаниями. Моё кредо: «Никогда не сдавайся».</p>
-                  </div>
-                </div>
-              </div>
+              </article>
             </div>
           </div>
         </div>
       </section>
-      <div class="space2"></div>
     </main>
 
     <footer class="footer">
       <div class="content-box">
         <div class="footer-container">
-          <div class="footer-media-box">
-            <div class="brand-logo"><a href="/ru/"><img src="/assets/logo-redrover.svg" alt="RedRover School" width="599" height="85"></a></div>
-            <ul class="footer-media-list">
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/redrovercommunity/?ref=share&mibextid=NSMWBT">
-                  <img src="/assets/facebook.svg" alt="Сообщество RedRover School в Facebook">
-                </a>
-              </li>
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://t.me/redroverschool">
-                  <img src="/assets/telegramm.svg" alt="RedRover School в Telegram">
-                </a>
-              </li>
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/redrover.school?igshid=YmMyMTA2M2Y=">
-                  <img src="/assets/fa-brands_instagram.svg" alt="RedRover School Instagram">
-                </a>
-              </li>
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/redrover-school">
-                  <img src="/assets/linkedin_logo_icon_1.svg" alt="RedRover School LinkedIn">
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p><a class="footer-email" href="mailto:Sergey.D@redrover.school">Sergey.D@redrover.school</a></p>
-          </div>
+          <div class="brand-logo"><a href="/ru/"><img src="/assets/logo-redrover.svg" alt="RedRover School" width="599" height="85"></a></div>
+          <ul class="footer-media-list">
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/redrovercommunity/?ref=share&mibextid=NSMWBT">
+                <img src="/assets/facebook.svg" alt="Сообщество RedRover School в Facebook">
+              </a>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://t.me/redroverschool">
+                <img src="/assets/telegramm.svg" alt="RedRover School в Telegram">
+              </a>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/redrover.school?igshid=YmMyMTA2M2Y=">
+                <img src="/assets/fa-brands_instagram.svg" alt="RedRover School Instagram">
+              </a>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/redrover-school">
+                <img src="/assets/linkedin_logo_icon_1.svg" alt="RedRover School LinkedIn">
+              </a>
+            </li>
+          </ul>
+          <a class="footer-email" href="mailto:Sergey.D@redrover.school">Sergey.D@redrover.school</a>
         </div>
-        <div>
+        <div class="footer-credits">
           <p class="footer-copyright">Copyright © 2022–2026 RedRover School. Все права защищены.</p>
           <p class="footer-creator"><a href="https://www.linkedin.com/in/iryna-kolhanova/" target="_blank" rel="noopener noreferrer">Сайт разработан Ириной Колгановой</a></p>
         </div>

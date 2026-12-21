@@ -35,8 +35,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,400;0,500;0,600;0,900;1,400&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link rel="stylesheet" href="/css/normalize.css">
+  <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/toggle.css">
+  <link rel="stylesheet" href="/css/teachers.css">
   <link rel="stylesheet" href="/css/mobile.css">
 
   <script type="application/ld+json">
@@ -93,6 +94,9 @@
               <li class="nav-menu-item">
                 <a href="#teachers">Teachers</a>
               </li>
+              <li class="nav-menu-item">
+                <a href="#faq">FAQ</a>
+              </li>
             </ul>
           </nav>
 
@@ -110,6 +114,9 @@
               </li>
               <li class="menu-item">
                 <a href="#teachers">Teachers</a>
+              </li>
+              <li class="menu-item">
+                <a href="#faq">FAQ</a>
               </li>
             </ul>
           </details>
@@ -166,36 +173,45 @@
 
       <section id="learn" class="learning-process">
         <div class="content-box">
-          <h2 class="learning-process-title">Learning process</h2>
-          <p class="learning-process-description">How the educational process is organized</p>
           <div class="learning-process-container">
-            <div class="learning-process-item">
-              <img class="image-1" src="/assets/calendar.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Live lessons on Zoom with a teacher discussing theory and practice</p>
+            <div class="learning-intro">
+              <p class="section-label">Training</p>
+              <h2 class="learning-process-title">How classes work</h2>
             </div>
             <div class="learning-process-item">
-              <img class="image-2" src="/assets/hats.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Learning in small groups to increase efficiency</p>
+              <img src="/assets/calendar.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Live classes</h3>
+              <p>Meet your instructors on Zoom for scheduled lessons and hands-on practice.</p>
             </div>
             <div class="learning-process-item">
-              <img class="image-3" src="/assets/glass.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Homework review and Q&amp;A meetings with teachers</p>
+              <img src="/assets/hats.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Small groups</h3>
+              <p>Work through problems together with a small group of classmates.</p>
             </div>
             <div class="learning-process-item">
-              <img class="image-4" src="/assets/circle.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Practice projects that simulate a real Agile work environment</p>
+              <img src="/assets/glass.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Feedback</h3>
+              <p>Instructors review your homework and code and answer your questions.</p>
             </div>
             <div class="learning-process-item">
-              <img class="image-5" src="/assets/hands.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Strong and supportive community on Slack</p>
+              <img src="/assets/circle.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Team project</h3>
+              <p>Test an application as part of an Agile team.</p>
             </div>
             <div class="learning-process-item">
-              <img class="image-6" src="/assets/file_icon.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Three programming languages to choose from</p>
+              <img src="/assets/hands.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Slack community</h3>
+              <p>Ask instructors questions and discuss assignments with classmates.</p>
             </div>
             <div class="learning-process-item">
-              <img class="image-7" src="/assets/record.svg" alt="" aria-hidden="true">
-              <p class="learning-process-item-description">Unlimited access to lesson recordings</p>
+              <img src="/assets/file_icon.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Programming languages</h3>
+              <p>Choose Java, JavaScript or Python for test automation.</p>
+            </div>
+            <div class="learning-process-item">
+              <img src="/assets/record.svg" alt="" width="64" height="56" loading="lazy">
+              <h3>Lesson recordings</h3>
+              <p>Revisit any lesson whenever you need it.</p>
             </div>
           </div>
         </div>
@@ -296,10 +312,9 @@
           <div class="about-us-container">
             <div class="about-us-content">
               <h2 class="about-us-title">About our school</h2>
-              <p class="about-us-description">RedRover School was founded on September 16, 2020. Since then, we have helped people take their first steps toward a career in software testing and guided many students into a new profession.</p>
-              <p class="about-us-description">Our school provides comprehensive and systematic knowledge in various testing areas, with an opportunity to take additional courses and participate in testing projects. Classes are conducted online, in Russian, and are scheduled for the Pacific Time zone.</p>
-              <p class="about-us-description">Participation in our courses does not require any special knowledge or preparation. The training is designed to help students enter the job market quickly and efficiently. All educational programs are developed by teachers who are active IT professionals, with a focus on practical application.</p>
-              <p class="about-us-description">Join us to begin a new career as an IT professional!</p>
+              <p>Since September 16, 2020, RedRover has helped beginners take their first steps in software testing.</p>
+              <p>Our instructors work in IT and design the curriculum. They teach you to test applications, write automated tests and work on projects with a team. No programming experience is required.</p>
+              <p>The program lasts four months. Classes are taught online in Russian and follow Pacific Time. If you miss a class, you can watch the recording.</p>
             </div>
             <div class="about-us-image">
               <img src="/assets/gears.svg" alt="" width="445" height="459" loading="lazy" aria-hidden="true">
@@ -313,55 +328,37 @@
           <div class="teachers-wrapper">
             <h2 class="teachers-title">Teachers</h2>
             <div class="teachers-container">
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/Sergey.webp" alt="Sergey Demyanenko" width="900" height="1338" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/Sergey.webp" alt="Sergey Demyanenko" width="900" height="1338" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h3 class="teachers-name">Sergey Demyanenko</h3>
+                  <p class="teachers-position">Software engineer</p>
+                  <p class="teachers-description-text">I have been teaching since 2006. I focus on programming in my lessons because every programmer can be a tester, but not every tester can be a programmer.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Sergey Demyanenko</h3>
-                    <p class="teachers-position">Software engineer</p>
-                    <p class="teachers-description-text">I have been teaching since 2006. I focus on programming in my lessons because every programmer can be a tester, but not every tester can be a programmer.</p>
-                  </div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/13_Baha_Mametyarov.webp" alt="Baha Mametyarov" width="1252" height="1854" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h3 class="teachers-name">Baha Mametyarov</h3>
+                  <p class="teachers-position">Senior Consultant at CGI</p>
+                  <p class="teachers-description-text">I have over 18 years of experience in Tech. I’ve been teaching at the RedRover school since March 2022.</p>
                 </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/13_Baha_Mametyarov.webp" alt="Baha Mametyarov" width="1252" height="1854" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
+              </article>
+              <article class="teachers-item">
+                <img class="teachers-image" src="/assets/6_Maria_Moroz.webp" alt="Maria Moroz" width="1651" height="2443" loading="lazy" decoding="async">
+                <div class="teachers-description">
+                  <h3 class="teachers-name">Maria Moroz</h3>
+                  <p class="teachers-position">QA Automation Engineer</p>
+                  <p class="teachers-description-text">I am a tech lead on Cypress projects and I also serve as an administrative coordinator at the RedRover school.</p>
                 </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Baha Mametyarov</h3>
-                    <p class="teachers-position">Senior Consultant at CGI</p>
-                    <p class="teachers-description-text">I have over 18 years of experience in Tech. I’ve been teaching at the RedRover school since March 2022.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="teachers-item">
-                <div class="teachers-image-box">
-                  <img class="teachers-image" src="/assets/6_Maria_Moroz.webp" alt="Maria Moroz" width="1651" height="2443" loading="lazy" decoding="async">
-                  <div class="teachers-image-footer"></div>
-                </div>
-                <div class="teachers-description-box">
-                  <div class="teachers-hr"></div>
-                  <div class="teachers-description">
-                    <h3 class="teachers-name">Maria Moroz</h3>
-                    <p class="teachers-position">QA Automation Engineer</p>
-                    <p class="teachers-description-text">I am a tech lead on Cypress projects and I also serve as an administrative coordinator at the RedRover school.</p>
-                  </div>
-                </div>
-              </div>
+              </article>
             </div>
-            <a class="teachers-btn-see-all" href="/en/teachers/">See all</a>
+            <a class="teachers-btn-see-all" href="/en/teachers/">All teachers</a>
           </div>
         </div>
       </section>
 
-      <section class="questions">
+      <section id="faq" class="questions">
         <div class="content-box">
           <div class="questions-container">
             <h2 class="questions-title">Frequently asked questions</h2>
@@ -396,7 +393,6 @@
                   <p>Join our Telegram channel, follow the instructions to enter the RedRover School Slack workspace, and watch for course announcements in Slack.</p>
                 </div>
               </details>
-              <div class="questions-item"></div>
             </div>
           </div>
         </div>
@@ -406,36 +402,32 @@
     <footer class="footer">
       <div class="content-box">
         <div class="footer-container">
-          <div class="footer-media-box">
-            <div class="brand-logo"><a href="/en/"><img src="/assets/logo-redrover.svg" alt="RedRover School" width="599" height="85"></a></div>
-            <ul class="footer-media-list">
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/redrovercommunity/?ref=share&mibextid=NSMWBT">
-                  <img src="/assets/facebook.svg" alt="RedRover School Facebook community">
-                </a>
-              </li>
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://t.me/redroverschool">
-                  <img src="/assets/telegramm.svg" alt="RedRover School Telegram channel">
-                </a>
-              </li>
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/redrover.school?igshid=YmMyMTA2M2Y=">
-                  <img src="/assets/fa-brands_instagram.svg" alt="RedRover School Instagram">
-                </a>
-              </li>
-              <li>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/redrover-school">
-                  <img src="/assets/linkedin_logo_icon_1.svg" alt="RedRover School LinkedIn">
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p><a class="footer-email" href="mailto:Sergey.D@redrover.school">Sergey.D@redrover.school</a></p>
-          </div>
+          <div class="brand-logo"><a href="/en/"><img src="/assets/logo-redrover.svg" alt="RedRover School" width="599" height="85"></a></div>
+          <ul class="footer-media-list">
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/groups/redrovercommunity/?ref=share&mibextid=NSMWBT">
+                <img src="/assets/facebook.svg" alt="RedRover School Facebook community">
+              </a>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://t.me/redroverschool">
+                <img src="/assets/telegramm.svg" alt="RedRover School Telegram channel">
+              </a>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/redrover.school?igshid=YmMyMTA2M2Y=">
+                <img src="/assets/fa-brands_instagram.svg" alt="RedRover School Instagram">
+              </a>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/company/redrover-school">
+                <img src="/assets/linkedin_logo_icon_1.svg" alt="RedRover School LinkedIn">
+              </a>
+            </li>
+          </ul>
+          <a class="footer-email" href="mailto:Sergey.D@redrover.school">Sergey.D@redrover.school</a>
         </div>
-        <div>
+        <div class="footer-credits">
           <p class="footer-copyright">Copyright © 2022–2026 RedRover School. All rights reserved.</p>
           <p class="footer-creator">
             <a href="https://www.linkedin.com/in/iryna-kolhanova/" target="_blank" rel="noopener noreferrer">Created by Iryna Kolhanova</a>

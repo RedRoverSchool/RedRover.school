@@ -1,81 +1,7 @@
-:root {
-  --header-height: 120px;
-  scroll-padding-top: var(--header-height);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
-}
-
-.header {
-  top: 0;
-}
-
-.header .content-box {
-  padding-block: 0;
-}
-
-.header-content,
-.nav-menu-list {
-  margin: 0;
-}
-
-.nav-menu-list,
-.footer-media-list {
-  padding: 0;
-}
-
-.nav-menu-list a,
-.footer-media-list a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-}
-
-.footer-media-list a {
-  min-width: 44px;
-}
-
-.menu-mobile:not([open]) .menu,
-.language:not([open]) a {
-  display: none;
-}
-
-a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-
-.teachers-btn-see-all:focus-visible,
-.redirect-button:focus-visible {
-  outline-color: #230040;
-}
-
-h1, h2, h3, p, summary, .teachers-description {
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 1200px) {
-  .nav-menu-list {
-    gap: 1rem;
-    font-size: 18px;
-  }
-
   .join-us-title {
     font-size: min(3.9vw, 45px);
     line-height: 1.3;
-  }
-
-  .footer-media-box {
-    gap: 1rem;
-  }
-
-  .footer-media-list {
-    gap: 1.25rem;
   }
 
   .not-found-title {
@@ -90,7 +16,7 @@ h1, h2, h3, p, summary, .teachers-description {
 
 @media (max-width: 950px) {
   :root {
-    --header-height: 76px;
+    --header-height: 72px;
   }
 
   .header-content {
@@ -103,7 +29,7 @@ h1, h2, h3, p, summary, .teachers-description {
   }
 
   .header .brand-logo img {
-    width: min(100%, 254px);
+    width: min(100%, 218px);
     height: auto;
   }
 
@@ -156,14 +82,15 @@ h1, h2, h3, p, summary, .teachers-description {
     margin: 0;
     padding: 12px 0;
     list-style: none;
-    background-color: #b396bc;
+    background-color: var(--purple);
+    box-shadow: 0 12px 22px #13002230;
   }
 
   .menu-item a {
     display: block;
     padding-inline: 20px;
-    color: #230040;
-    font-size: 1.25rem;
+    color: var(--paper);
+    font-size: 18px;
     line-height: 3rem;
     text-decoration: none;
   }
@@ -183,16 +110,6 @@ h1, h2, h3, p, summary, .teachers-description {
     font-size: 18px;
   }
 
-  .learning-process,
-  .about-us {
-    margin-top: 100px;
-  }
-
-  .footer-media-box {
-    flex-direction: column;
-    gap: 0;
-  }
-
   .not-found-description,
   .redirect-button {
     font-size: 20px;
@@ -200,7 +117,6 @@ h1, h2, h3, p, summary, .teachers-description {
 }
 
 @media (max-width: 768px) {
-  .about-us-content,
   .our-courses-item,
   .join-us-content,
   .join-us-form-box {
@@ -208,39 +124,18 @@ h1, h2, h3, p, summary, .teachers-description {
   }
 
   .join-us-form-btn,
-  .teachers-btn-see-all,
   .redirect-button {
     min-height: 56px;
     font-size: 18px;
   }
 
-  .learning-process-container {
-    gap: 2rem;
-  }
-
-  .our-courses,
-  .teachers {
+  .our-courses {
     margin-top: 30px;
     padding-bottom: 0;
   }
 
-  .questions {
-    padding-top: 50px;
-  }
-
-  .questions-items-box {
-    padding-right: 0;
-  }
-
-  .accordion {
-    display: flex;
-    justify-content: space-between;
-    padding: 1.5rem 0;
-  }
-
   .our-courses-container,
   .join-us-container,
-  .about-us-container,
   .not-found-container {
     flex-direction: column;
   }
@@ -266,39 +161,25 @@ h1, h2, h3, p, summary, .teachers-description {
     padding-bottom: 1rem;
   }
 
-  .about-us-container {
-    padding-right: 0;
-    gap: 1rem;
-  }
-
-  .about-us-image,
   .not-found-image {
     width: min(100%, 320px);
     margin-top: 0;
   }
 
-  .learning-process-title,
-  .our-courses-title,
   .join-us-title,
-  .about-us-title,
-  .teachers-title,
-  .questions-title,
   .reviews-title {
     font-size: clamp(25px, 7.6vw, 30px);
     line-height: 1.35;
     margin-bottom: 0.5rem;
   }
 
-  .learning-process-description,
   .our-courses-description {
     font-size: 18px;
     line-height: 1.55;
   }
 
-  .learning-process-item-description,
   .our-courses-item-description,
-  .our-courses-tag,
-  .about-us-description {
+  .our-courses-tag {
     font-size: 16px;
   }
 
@@ -309,37 +190,9 @@ h1, h2, h3, p, summary, .teachers-description {
   .not-found-title {
     font-size: clamp(32px, 8vw, 50px);
   }
-
-  .footer-container {
-    padding: 0;
-  }
 }
 
 @media (max-width: 640px) {
-  .teachers-item,
-  .footer-container {
-    flex-direction: column;
-  }
-
-  .teachers-item {
-    width: min(100%, 300px);
-  }
-
-  .teachers-image,
-  .temp-image,
-  .teachers-description {
-    width: 100%;
-  }
-
-  .teachers-description-box {
-    gap: 0;
-    margin-left: 0;
-  }
-
-  .teachers-hr {
-    display: none;
-  }
-
   .left-img,
   .right-img {
     float: none;
@@ -361,11 +214,6 @@ h1, h2, h3, p, summary, .teachers-description {
   }
 
   .join-us-description {
-    font-size: 16px;
-  }
-
-  .breadcrumbs span {
-    padding: 0 2px;
     font-size: 16px;
   }
 }
