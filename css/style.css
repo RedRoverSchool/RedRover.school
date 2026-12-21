@@ -166,15 +166,13 @@
   color: #fef4f9;
   font-size: 22px;
   line-height: 1.55;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 0.2px;
   text-transform: uppercase;
-  border-width: 3px;
   border-radius: 5px;
   background-color: #e20026;
-  border-color: transparent;
-  border-style: solid;
-  width: 336px;
+  width: 360px;
+  margin: 0 auto;
   min-height: 72px;
   max-width: 100%;
   padding: 8px 12px;
@@ -350,7 +348,7 @@
   font-size: 45px;
   font-weight: 900;
   line-height: 70px;
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .join-us-description {
@@ -410,8 +408,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url(../assets/bg_redrover_caption.svg);  
-  background-size: cover;
+  object-fit: cover;
+  object-position: left top;
   width: 100%;
   height: 100%;
   opacity: 0.15;
@@ -432,121 +430,9 @@
   flex-direction: column;
 }
 
-.join-us-title {
-  margin-top: 0;
-}
-
 .join-us-form-box {
   width: 45%;
   padding-top: 3rem;
-}
-
-.join-us-form {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2rem;
-  width: 100%;
-  padding-top: 2rem;
-}
-
-.join-us-form input {
-  margin: 0;
-  padding: 0 20px;
-  line-height: 1.33;
-  width: 100%;
-  color: #b396bc;
-  background-color: #fef4f9;
-  border-radius: 5px;
-  font-size: 18px;
-  font-weight: 500;
-  height: 64px;
-  border: none;
-}
-
-.join-us-form input::placeholder {
-  color: #b396bc;
-}
-
-.join-us-form input:focus {
-  outline: none;
-}
-
-.checkbox-label{
-  display: block;
-  position: relative;
-  padding-left: 35px;
-  margin-bottom: 12px;
-  cursor: pointer;
-  /* font-size: 18px; */
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-.checkbox-label span {
-  font-size: 16px;
-}
-
-.checkbox-label input {
-  position: absolute;
-  opacity: 0;
-  cursor: pointer;
-  height: 0;
-  width: 0;
-}
-
-.checkmark {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 20px;
-  width: 20px;
-  background-color: #eee;
-}
-
-.checkbox-label:hover input ~ .checkmark {
-  background-color: #ccc;
-}
-
-.checkbox-label input:checked ~ .checkmark {
-  background-color: #230040;
-  border: #fef4f9 2px solid;
-}
-
-.checkmark:after {
-  content: "";
-  position: absolute;
-  display: none;
-}
-
-.checkbox-label input:checked ~ .checkmark:after {
-  display: block;
-}
-
-.checkbox-label .checkmark:after {
-  left: 5px;
-  width: 5px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 3px 3px 0;
-  -webkit-transform: rotate(45deg);
-  -ms-transform: rotate(45deg);
-  transform: rotate(45deg);
-}
-
-.checkbox-label a {
-  color: #d43b46;
-  text-decoration: none;
-}
-
-.checkbox-label a:hover {
-  text-decoration: underline;
-}
-
-.join-us-form-btn {
-  width: 360px;
-  margin: 0 auto;
 }
 
 .center {
@@ -598,133 +484,6 @@
   .about-us-image img {
     width: min(55%, 220px);
   }
-}
-
-/* REVIEWS */
-.slider-container {  
-  margin: 0 auto;
-  overflow: hidden;
-  position: relative;  
-}
-
-.slider {
-  display: flex;
-  transition: transform 0.5s ease;
-}
-
-.slide {
-  flex: 0 0 100%;
-  height: 500px;
-}
-
-.slide {
-  display: flex;
-  width: 200%;
-  padding: 0 2rem;
-}
-
-.card {
-  flex: 1;
-}
-
-.card { 
-  margin: 10px;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.card-content, .card-review {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.card-review {
-  align-items: start;
-}
-
-.card-image img {
-  width: 200px;
-  border-radius: 20px;
-}
-
-.reviewer-media-icons {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 90%;
-}
-
-.review-link img {
-  width: 30px;
-  border: 1px solid #230040;
-  border-radius: 50%;
-  background-color: #230040;
-  opacity: 0.5;
-}
-
-.review-link img:hover {
-  opacity: 1;
-}
-
-.reviewer .reviewer-name {
-  font-size: 22px; 
-  font-weight: 600;
-  line-height: 26px;
-  text-decoration: none;
-  color: #230040;
-  text-align: center;
-}
-
-.read-more-review {
-  text-decoration: none; 
-  display: inline; 
-  color: #230040;
-}
-
-.read-more-review:hover {
-  font-weight: 600;
-}
-
-.card-review {
-  height: 100%;
-}
-
-.slider-txt {
-  padding-right: 10px;
-  height: 50%;
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: wrap;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 24px;
-  text-align: justify;
-  text-indent: 2rem;
-}
-
-.arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: transparent;
-  border: none;
-  color: black;
-  font-size: 44px;
-  cursor: pointer;
-  outline: none;
-  z-index: 2;
-}
-
-.prev {
-  left: 2px;
-}
-
-.next {
-  right: 2px;
 }
 
 /* Frequently asked questions */

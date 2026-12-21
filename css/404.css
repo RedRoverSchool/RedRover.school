@@ -51,14 +51,11 @@
   color: #fef4f9;
   font-size: 22px;
   line-height: 1.55;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 0.2px;
   text-transform: uppercase;
-  border-width: 3px;
   border-radius: 5px;
   background-color: #e20026;
-  border-color: transparent;
-  border-style: solid;
   width: 100%;
   min-height: 72px;
   padding: 8px 12px;
